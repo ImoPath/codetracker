@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CodeTracker
 
-## Getting Started
+CodeTracker is a lightweight GitHub activity dashboard that shows progress across
+repositories in one view.
 
-First, run the development server:
+## Setup
+
+1. Install dependencies:
+
+```bash
+npm install
+```
+
+2. Add a GitHub Personal Access Token with repo read permissions:
+
+```bash
+# PowerShell (current session)
+$env:GITHUB_TOKEN="ghp_your_token_here"
+```
+
+3. Start the app:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Current dashboard visuals
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- KPI cards for repo count, commits in last 30 days, active repos, and average commits
+- 14-day commit trend bar chart
+- Top repositories by commit activity
+- Repository health table (issues, stars, visibility, last push)
 
-## Learn More
+## Notes
 
-To learn more about Next.js, take a look at the following resources:
+- Data is fetched server-side from GitHub REST API and cached for 15 minutes.
+- Very large accounts may hit API rate limits with this first MVP.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Recommended next iterations
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Add pull request throughput (opened, merged, cycle time)
+- Add contributor leaderboard and per-team filters
+- Add issue resolution metrics and release cadence
+- Add date range controls and richer charting
